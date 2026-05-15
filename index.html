@@ -1,0 +1,858 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金雨彤 | 个人求职主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            cursor: pointer;
+            transition: opacity 0.6s ease;
+        }
+
+        .start-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .start-text-container {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .char {
+            font-size: 120px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            opacity: 0;
+            display: inline-block;
+            animation: fadeInChar 0.6s ease forwards;
+        }
+
+        @keyframes fadeInChar {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .know-me-btn {
+            padding: 16px 48px;
+            font-size: 24px;
+            font-weight: 500;
+            background: #000000;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .know-me-btn.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .know-me-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 30px;
+            display: none;
+        }
+
+        .container.show {
+            display: block;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            padding-top: 40px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #666666;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #000000;
+        }
+
+        .section-content {
+            font-size: 16px;
+            color: #333333;
+        }
+
+        .section-content p {
+            margin-bottom: 12px;
+        }
+
+        .section-content strong {
+            font-weight: 600;
+        }
+
+        .profile-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 250px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid #000000;
+            flex-shrink: 0;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        /* 地图悬停效果 - 关键CSS */
+        .map-hover {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            border-bottom: 1px dashed #999;
+            transition: all 0.3s ease;
+        }
+
+        .map-hover:hover {
+            color: #000;
+            border-bottom-color: #000;
+        }
+
+        .map-tooltip {
+            position: absolute;
+            left: 50%;
+            top: 100%;
+            transform: translateX(-50%) translateY(-10px);
+            margin-top: 10px;
+            background: white;
+            border: 2px solid #000;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            display: none;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .map-hover:hover .map-tooltip {
+            opacity: 1;
+            visibility: visible;
+            display: block;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .map-illustration {
+            width: 200px;
+            height: 150px;
+            background: white;
+        }
+
+        .map-illustration svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .map-tooltip::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 8px solid #000;
+        }
+
+        .map-tooltip::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 6px solid white;
+            z-index: 1;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            padding-left: 20px;
+            border-left: 2px solid #dddddd;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            border: 1px solid #000000;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            color: #999999;
+            font-size: 14px;
+            border-top: 1px solid #eeeeee;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 768px) {
+            .char {
+                font-size: 60px;
+            }
+
+            .profile-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="start-screen" id="startScreen">
+        <div class="start-text-container" id="startTextContainer"></div>
+        <button class="know-me-btn" id="knowMeBtn">了解我</button>
+    </div>
+
+    <div class="container" id="mainContent">
+        <div class="header">
+            <h1>金雨彤</h1>
+            <p style="font-size: 18px; color: #666;">求职个人主页 · 应届生</p>
+        </div>
+
+        <div class="section" style="transition: all 0.3s ease; border-radius: 8px; padding: 10px;">
+            <div class="section-title">👤 个人简介</div>
+            <div class="section-content">
+                <div class="profile-container">
+                    <div style="position: relative; flex-shrink: 0;">
+                        <img src="photo.jpg" alt="金雨彤" class="profile-photo" id="profilePhoto" style="display: block;">
+                        <div style="position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); background: #000; color: #fff; padding: 4px 12px; font-size: 12px; border-radius: 4px; white-space: nowrap;">
+                            金雨彤
+                        </div>
+                    </div>
+                    <div class="profile-info">
+                        <p><strong>姓名：</strong>金雨彤</p>
+                        <p>
+                            <strong>家乡：</strong>
+                            <span id="map1" style="position: relative; display: inline-block; cursor: pointer; border-bottom: 1px dashed #999;">
+                                <span>📍 辽宁省抚顺市</span>
+                            </span>
+                        </p>
+                        <p>
+                            <strong>在读院校：</strong>
+                            <span id="map2" style="position: relative; display: inline-block; cursor: pointer; border-bottom: 1px dashed #999;">
+                                <span>🏫 辽宁工程技术大学</span>
+                            </span>
+                        </p>
+                        <p><strong>专业：</strong>机械设计制造及其自动化</p>
+                        <p><strong>入学时间：</strong>2023年</p>
+                        <p><strong>在校职务：</strong>班级团支书</p>
+                        <p style="margin-top: 20px;"><strong>📞 联系方式：</strong></p>
+                        <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                            <span id="phone" style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; padding: 10px 16px; border: 1px solid #000; border-radius: 6px; transition: all 0.3s ease; font-size: 14px;">
+                                <span>📱</span>
+                                <span>13704139173</span>
+                                <span style="font-size: 11px; color: #666;">点击复制</span>
+                            </span>
+                            <span id="email" style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; padding: 10px 16px; border: 1px solid #000; border-radius: 6px; transition: all 0.3s ease; font-size: 14px;">
+                                <span>📧</span>
+                                <span>1778801147@qq.com</span>
+                                <span style="font-size: 11px; color: #666;">点击复制</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="transition: all 0.3s ease; border-radius: 8px; padding: 10px;">
+            <div class="section-title">📚 教育背景</div>
+            <div class="section-content">
+                <div class="timeline-item">
+                    <p><strong>辽宁工程技术大学</strong></p>
+                    <p>专业：机械设计制造及其自动化</p>
+                    <p>入学时间：2023年 · 在读本科生</p>
+                </div>
+                <div class="timeline-item">
+                    <p><strong>校内经历</strong></p>
+                    <p>担任班级团支书，负责班级团建、团组织日常管理、活动组织等工作，具备良好沟通协调与组织能力。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="transition: all 0.3s ease; border-radius: 8px; padding: 10px;">
+            <div class="section-title">🏆 荣誉奖项</div>
+            <div class="section-content">
+                <div class="timeline-item honors-item" data-index="0">
+                    <p><strong>🏆 奖学金类</strong></p>
+                    <p>校级三等奖学金</p>
+                </div>
+                <div class="timeline-item honors-item" data-index="1">
+                    <p><strong>🌟 荣誉称号</strong></p>
+                    <p>优秀学生干部、优秀团员</p>
+                    <p>入党积极分子</p>
+                </div>
+                <div class="timeline-item honors-item" data-index="2">
+                    <p><strong>🏅 比赛获奖</strong></p>
+                    <p>中国大学生机械工程创新创意大赛 · 机械产品数字化设计赛 三等奖</p>
+                    <p>英语U词汇大赛 三等奖</p>
+                    <p>校级成图比赛 三等奖</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="transition: all 0.3s ease; border-radius: 8px; padding: 10px;">
+            <div class="section-title">💼 实习经历</div>
+            <div class="section-content">
+                <div class="timeline-item" style="opacity: 0; transform: translateX(-20px); transition: all 0.6s ease;">
+                    <p><strong>抚顺永茂建筑机械有限公司 · 设计部实习生</strong></p>
+                    <p>实习时间：2026.01.06 - 2026.03.10</p>
+                    <p>协助工程师完成图纸绘制、零件选型与技术资料整理；熟练使用CAD等软件，掌握基础机械设计流程与规范，提升了工程实践能力与细节把控意识。</p>
+                </div>
+                <div class="timeline-item" style="opacity: 0; transform: translateX(-20px); transition: all 0.6s ease;">
+                    <p><strong>辽阳宏光汽车销售服务有限公司 · 销售部实习生</strong></p>
+                    <p>实习时间：2025.06.20 - 2025.08.30</p>
+                    <p>负责客户接待、车型讲解与购车流程协助；学习销售沟通技巧与客户关系维护方法，提升了表达能力、应变能力及办公事务处理效率。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section" style="transition: all 0.3s ease; border-radius: 8px; padding: 10px;">
+            <div class="section-title">🎯 求职意向</div>
+            <div class="section-content">
+                <p><strong>意向岗位：</strong></p>
+                <div class="tags">
+                    <span class="tag" style="transition: all 0.3s ease; cursor: pointer;">AI相关岗位</span>
+                    <span class="tag" style="transition: all 0.3s ease; cursor: pointer;">销售</span>
+                    <span class="tag" style="transition: all 0.3s ease; cursor: pointer;">办公室文员</span>
+                    <span class="tag" style="transition: all 0.3s ease; cursor: pointer;">人事行政</span>
+                </div>
+                <p style="margin-top: 20px;"><strong>意向工作地点：</strong>深圳市</p>
+                <p><strong>个人优势：</strong>细心稳重、沟通能力良好、有班级管理及销售实习经验，学习能力强，愿意接受新领域挑战。</p>
+            </div>
+        </div>
+
+        <div class="section" style="transition: all 0.3s ease; border-radius: 8px; padding: 10px;">
+            <div class="section-title">💡 个人特长 · 技能 · 自我评价</div>
+            <div class="section-content">
+                <p><strong>专业技能：</strong></p>
+                <div style="margin-top: 15px;">
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>C2机动车驾驶</span>
+                            <span>100%</span>
+                        </div>
+                        <div style="height: 12px; background: #eee; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 0%; height: 100%; background: #000; border-radius: 6px; transition: width 0.8s ease;" data-width="100"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Office办公软件</span>
+                            <span>95%</span>
+                        </div>
+                        <div style="height: 12px; background: #eee; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 0%; height: 100%; background: #000; border-radius: 6px; transition: width 0.8s ease;" data-width="95"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>SolidWorks三维建模</span>
+                            <span>90%</span>
+                        </div>
+                        <div style="height: 12px; background: #eee; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 0%; height: 100%; background: #000; border-radius: 6px; transition: width 0.8s ease;" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Excel数据整理</span>
+                            <span>90%</span>
+                        </div>
+                        <div style="height: 12px; background: #eee; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 0%; height: 100%; background: #000; border-radius: 6px; transition: width 0.8s ease;" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Word文档撰写</span>
+                            <span>90%</span>
+                        </div>
+                        <div style="height: 12px; background: #eee; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 0%; height: 100%; background: #000; border-radius: 6px; transition: width 0.8s ease;" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>PPT方案汇报</span>
+                            <span>88%</span>
+                        </div>
+                        <div style="height: 12px; background: #eee; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 0%; height: 100%; background: #000; border-radius: 6px; transition: width 0.8s ease;" data-width="88"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>AutoCAD二维绘图</span>
+                            <span>85%</span>
+                        </div>
+                        <div style="height: 12px; background: #eee; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 0%; height: 100%; background: #000; border-radius: 6px; transition: width 0.8s ease;" data-width="85"></div>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px;">持有C2机动车驾驶证，驾驶技术熟练。熟练掌握SolidWorks三维建模、零件装配、工程图绘制，能独立完成简单机械结构设计与图纸输出；熟练使用AutoCAD进行二维图纸绘制。</p>
+                <p>精通Office办公软件，擅长Excel数据整理、Word文档撰写、PPT方案汇报，具备规范的文案编写能力；具备良好的沟通协调、团队协作与活动组织能力，做事细心严谨、责任心强、执行力高效。</p>
+            </div>
+        </div>
+
+        <div class="section" style="transition: all 0.3s ease; border-radius: 8px; padding: 10px;">
+            <div class="section-title">✨ 兴趣爱好</div>
+            <div class="section-content">
+                <div class="hobby-item" style="margin-bottom: 25px; padding-left: 35px; position: relative;">
+                    <span style="position: absolute; left: 0; top: 0; font-size: 20px; font-weight: bold; color: #000;">01</span>
+                    <p style="font-size: 18px; margin-bottom: 8px;"><strong>📚 阅读</strong> <span style="color: #e74c3c; font-size: 14px;">（最爱）</span></p>
+                    <p style="color: #555; line-height: 1.8;">自幼培养了阅读的习惯，一直延续至今。喜欢文学作品的我在三毛、余华、史铁生的文字中寻找共鸣。尤其是三毛，我羡慕她的自由洒脱，又为她的敏感而惋惜悲伤。</p>
+                </div>
+                
+                <div class="hobby-item" style="margin-bottom: 25px; padding-left: 35px; position: relative;">
+                    <span style="position: absolute; left: 0; top: 0; font-size: 20px; font-weight: bold; color: #000;">02</span>
+                    <p style="font-size: 18px; margin-bottom: 8px;"><strong>💪 健身</strong></p>
+                    <p style="color: #555; line-height: 1.8;">喜欢通过健身来提升自我，在自我欣赏中取悦自己，这份对自我的关注让我更加自信。</p>
+                </div>
+                
+                <div class="hobby-item" style="margin-bottom: 25px; padding-left: 35px; position: relative;">
+                    <span style="position: absolute; left: 0; top: 0; font-size: 20px; font-weight: bold; color: #000;">03</span>
+                    <p style="font-size: 18px; margin-bottom: 8px;"><strong>🎨 绘画</strong></p>
+                    <p style="color: #555; line-height: 1.8;">性格沉稳的我可以在安静的环境下一边听歌一边完成属于自己的创意作品。每当行云流水般完成一幅画作时，那份成就感与喜悦溢于言表。</p>
+                </div>
+                
+                <div class="hobby-item" style="padding-left: 35px; position: relative;">
+                    <span style="position: absolute; left: 0; top: 0; font-size: 20px; font-weight: bold; color: #000;">04</span>
+                    <p style="font-size: 18px; margin-bottom: 8px;"><strong>🎵 音乐欣赏</strong></p>
+                    <p style="color: #555; line-height: 1.8;">喜欢沉浸在音乐的世界中，用心感受旋律带来的美好与感动。</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p style="margin-bottom: 8px;">金雨彤 · 个人求职主页</p>
+            <p style="font-size: 12px; color: #ccc;">Version 1.0 · 2026</p>
+        </div>
+    </div>
+    
+    <!-- 页面顶部阅读进度条 -->
+    <div id="progressBar" style="position: fixed; top: 0; left: 0; height: 3px; background: #000; width: 0%; z-index: 9999; transition: width 0.1s ease;"></div>
+    
+    <!-- 回到顶部按钮 -->
+    <div id="backToTop" style="position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; background: #000; color: #fff; border: none; border-radius: 50%; cursor: pointer; display: none; align-items: center; justify-content: center; font-size: 20px; transition: all 0.3s ease; z-index: 1000;">
+        ↑
+    </div>
+    
+    <!-- 键盘快捷键提示 -->
+    <div id="shortcutHint" style="position: fixed; bottom: 30px; left: 30px; font-size: 12px; color: #999; z-index: 1000;">
+        按 <span style="display: inline-block; padding: 2px 6px; border: 1px solid #ccc; border-radius: 3px; margin: 0 3px;">T</span> 回到顶部
+    </div>
+
+    <script>
+        let step = 0;
+        const startScreen = document.getElementById('startScreen');
+        const startTextContainer = document.getElementById('startTextContainer');
+        const knowMeBtn = document.getElementById('knowMeBtn');
+        const mainContent = document.getElementById('mainContent');
+
+        function typeText(text) {
+            startTextContainer.innerHTML = '';
+            text.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.className = 'char';
+                span.textContent = char;
+                span.style.animationDelay = (index * 0.15) + 's';
+                startTextContainer.appendChild(span);
+            });
+        }
+
+        // 根据时间生成问候语
+        function getGreeting() {
+            const hour = new Date().getHours();
+            if (hour >= 6 && hour < 12) {
+                return '早上好';
+            } else if (hour >= 12 && hour < 18) {
+                return '下午好';
+            } else if (hour >= 18 && hour < 22) {
+                return '晚上好';
+            } else {
+                return '你好';
+            }
+        }
+
+        typeText(getGreeting());
+
+        startScreen.addEventListener('click', function(e) {
+            if (step === 0 && e.target !== knowMeBtn) {
+                step = 1;
+                knowMeBtn.classList.remove('show');
+                setTimeout(() => {
+                    typeText('我是金雨彤');
+                    setTimeout(() => {
+                        knowMeBtn.classList.add('show');
+                    }, 800);
+                }, 400);
+            }
+        });
+
+        knowMeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            startScreen.classList.add('fade-out');
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                mainContent.classList.add('show');
+            }, 600);
+        });
+
+        // 地图悬停效果 - 完全动态创建
+        const map1 = document.getElementById('map1');
+        const map2 = document.getElementById('map2');
+        let tooltip1 = null;
+        let tooltip2 = null;
+
+        if (map1) {
+            map1.addEventListener('mouseenter', function() {
+                if (!tooltip1) {
+                    tooltip1 = document.createElement('div');
+                    tooltip1.style.cssText = 'display: block; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 10px; background: white; border: 2px solid #000; border-radius: 8px; padding: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 100; pointer-events: none;';
+                    tooltip1.innerHTML = `
+                        <div style="width: 200px; height: 150px;">
+                            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                                <rect width="200" height="150" fill="#f0f0f0"/>
+                                <path d="M20 100 Q50 60 100 80 T180 90" stroke="#ddd" stroke-width="2" fill="none"/>
+                                <circle cx="100" cy="70" r="8" fill="#e74c3c"/>
+                                <text x="100" y="55" text-anchor="middle" font-size="10" fill="#333">抚顺市</text>
+                                <path d="M60 110 L80 90 L100 110 L120 85 L140 105" stroke="#3498db" stroke-width="2" fill="none"/>
+                                <text x="100" y="140" text-anchor="middle" font-size="8" fill="#666">辽宁省示意图</text>
+                            </svg>
+                        </div>
+                        <div style="text-align: center; margin-top: 8px; font-size: 13px; color: #333; font-weight: 500;">📍 辽宁省抚顺市</div>
+                        <div style="text-align: center; font-size: 11px; color: #666; margin-top: 4px;">东北地区重要工业城市</div>
+                    `;
+                    map1.appendChild(tooltip1);
+                }
+                tooltip1.style.display = 'block';
+            });
+            map1.addEventListener('mouseleave', function() {
+                if (tooltip1) {
+                    tooltip1.style.display = 'none';
+                }
+            });
+        }
+
+        if (map2) {
+            map2.addEventListener('mouseenter', function() {
+                if (!tooltip2) {
+                    tooltip2 = document.createElement('div');
+                    tooltip2.style.cssText = 'display: block; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); margin-top: 10px; background: white; border: 2px solid #000; border-radius: 8px; padding: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); z-index: 100; pointer-events: none;';
+                    tooltip2.innerHTML = `
+                        <div style="width: 200px; height: 150px;">
+                            <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                                <rect width="200" height="150" fill="#f8f8f8"/>
+                                <rect x="70" y="60" width="60" height="40" fill="#3498db" rx="2"/>
+                                <rect x="80" y="70" width="15" height="20" fill="#ecf0f1"/>
+                                <rect x="105" y="70" width="15" height="20" fill="#ecf0f1"/>
+                                <polygon points="70,60 100,40 130,60" fill="#2980b9"/>
+                                <text x="100" y="115" text-anchor="middle" font-size="9" fill="#333">辽宁工程技术大学</text>
+                                <text x="100" y="135" text-anchor="middle" font-size="8" fill="#666">阜新玉龙校区</text>
+                            </svg>
+                        </div>
+                        <div style="text-align: center; margin-top: 8px; font-size: 13px; color: #333; font-weight: 500;">🏫 辽宁工程技术大学</div>
+                        <div style="text-align: center; font-size: 11px; color: #666; margin-top: 4px;">阜新玉龙校区</div>
+                    `;
+                    map2.appendChild(tooltip2);
+                }
+                tooltip2.style.display = 'block';
+            });
+            map2.addEventListener('mouseleave', function() {
+                if (tooltip2) {
+                    tooltip2.style.display = 'none';
+                }
+            });
+        }
+
+        // 一键复制功能
+        const phoneBtn = document.getElementById('phone');
+        const emailBtn = document.getElementById('email');
+
+        if (phoneBtn) {
+            phoneBtn.addEventListener('click', function() {
+                copyToClipboard('13704139173', '电话', phoneBtn);
+            });
+            phoneBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                this.style.background = '#000';
+                this.style.color = '#fff';
+            });
+            phoneBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+                this.style.background = '';
+                this.style.color = '';
+            });
+        }
+
+        if (emailBtn) {
+            emailBtn.addEventListener('click', function() {
+                copyToClipboard('1778801147@qq.com', '邮箱', emailBtn);
+            });
+            emailBtn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-2px)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                this.style.background = '#000';
+                this.style.color = '#fff';
+            });
+            emailBtn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+                this.style.background = '';
+                this.style.color = '';
+            });
+        }
+
+        function copyToClipboard(text, label, element) {
+            navigator.clipboard.writeText(text).then(function() {
+                const originalHTML = element.innerHTML;
+                element.innerHTML = `<span>✅</span><span>已复制${label}</span>`;
+                setTimeout(function() {
+                    element.innerHTML = originalHTML;
+                }, 2000);
+            }).catch(function(err) {
+                alert('复制失败，请手动复制');
+            });
+        }
+
+        // 回到顶部按钮
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.style.display = 'flex';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+        
+        if (backToTop) {
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // 卡片悬停效果
+        const sections = document.querySelectorAll('.section');
+        sections.forEach(section => {
+            section.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+                this.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            });
+            section.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+                this.style.boxShadow = 'none';
+            });
+        });
+
+        // 技能条滚动动画
+        let skillsAnimated = false;
+        
+        window.addEventListener('scroll', function() {
+            if (skillsAnimated) return;
+            
+            const allSections = document.querySelectorAll('.section');
+            const skillSection = allSections[5]; // 第6个section是技能部分
+            
+            if (!skillSection) return;
+            
+            const rect = skillSection.getBoundingClientRect();
+            
+            if (rect.top < window.innerHeight * 0.8) {
+                skillsAnimated = true;
+                
+                const progressBars = skillSection.querySelectorAll('[data-width]');
+                progressBars.forEach((bar, index) => {
+                    setTimeout(() => {
+                        bar.style.width = bar.getAttribute('data-width') + '%';
+                    }, index * 150);
+                });
+            }
+        });
+
+        // 页面顶部阅读进度条
+        const progressBar = document.getElementById('progressBar');
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + '%';
+        });
+
+        // 键盘快捷键 - 按T回到顶部
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 't' || e.key === 'T') {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+
+        // 求职岗位标签悬浮动画
+        const tags = document.querySelectorAll('.tag');
+        tags.forEach(tag => {
+            tag.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.05)';
+                this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+                this.style.background = '#000';
+                this.style.color = '#fff';
+            });
+            tag.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = 'none';
+                this.style.background = '';
+                this.style.color = '';
+            });
+        });
+
+        // 实习经历时间线动画
+        let timelineAnimated = false;
+        window.addEventListener('scroll', function() {
+            if (timelineAnimated) return;
+            
+            const allSections = document.querySelectorAll('.section');
+            const timelineSection = allSections[3]; // 第4个section是实习经历
+            
+            if (!timelineSection) return;
+            
+            const rect = timelineSection.getBoundingClientRect();
+            
+            if (rect.top < window.innerHeight * 0.7) {
+                timelineAnimated = true;
+                
+                const timelineItems = timelineSection.querySelectorAll('.timeline-item');
+                timelineItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    }, index * 200);
+                });
+            }
+        });
+
+        // 荣誉奖项动画
+        let honorsAnimated = false;
+        window.addEventListener('scroll', function() {
+            if (honorsAnimated) return;
+            
+            const allSections = document.querySelectorAll('.section');
+            const honorsSection = allSections[2]; // 第3个section是荣誉奖项
+            
+            if (!honorsSection) return;
+            
+            const rect = honorsSection.getBoundingClientRect();
+            
+            if (rect.top < window.innerHeight * 0.7) {
+                honorsAnimated = true;
+                
+                const honorsItems = honorsSection.querySelectorAll('.honors-item');
+                honorsItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'translateX(0)';
+                    }, index * 200);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
